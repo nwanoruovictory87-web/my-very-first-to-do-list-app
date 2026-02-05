@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to do list</title>
+</head>
+<style>
+    body{
+        background: linear-gradient(to right, deepskyblue,  white);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+    .headText{
+        text-shadow: 3px 3px 2px gray;
+        font-size: 35px;
+        font-family:  sans-serif;
+        font-style: italic;
+    }
+    .userInput:hover{
+        background-color: rgb(216, 235, 243);
+    }
+    .userInput{
+      color: black;
+      padding-left: 10px;
+      border-radius: 5px;
+      border-width: 3px;
+      box-shadow: 3px 5px 5px black;
+      margin-bottom: 10px;
+    }
+    .button:hover{
+      background-color: rgb(64, 76, 83);
+    }
+    .button{
+         background-color: rgb(215, 250, 247);
+         text-align: center;
+         color: black;
+         border-style: outset;
+         border-radius: 3px;
+         box-shadow: 3px 4px 3px black;
+         padding: 2px;
+         margin-right: 2px;
+    }
+    .delete:hover{
+      background-color: rgb(82, 55, 55);
+    }
+    .edit:hover{
+      background-color: rgb(67, 104, 70);
+    }
+    .delete{
+        background-color: rgb(215, 250, 247);
+         text-align: center;
+         color: black;
+         border-radius: 7px;
+    }
+    .edit{
+        background-color: rgb(215, 250, 247);
+         text-align: center;
+         color: black;
+         border-radius: 7px;
+    }
+    .chlid{
+         color: black;
+         font-style: italic;
+         font-size: 20px;
+         text-align: left;
+         margin-bottom: 3px;
+    }
+    .chlid:hover{
+        text-shadow: 3px 4px 3px gray;
+    }
+    .add{
+        background-color: rgb(215, 250, 247);
+        text-align: center;
+        color: black;
+        border-radius: 7px;
+    }
+    .add:hover{
+        background-color: rgb(64, 76, 83);
+    }
+    .deleteSub{
+        border-radius: 10px;
+        background-color: rgb(215, 250, 247);
+        text-align: center;
+        color: black;
+    }
+    .deleteSub:hover{
+        background-color: rgb(82, 55, 55);
+    }
+    .editSub{
+        border-radius: 10px;
+        background-color: rgb(215, 250, 247);
+        text-align: center;
+        color: black;
+    }
+    .editSub:hover{
+        background-color: rgb(67, 104, 70);
+    }
+</style>
+<body>
+    <h2 class="headText">To-DO-LIST</h2>
+     <br>
+     <div class="parentDiv"> 
+    <input type="text" class="userInput" placeholder="Enter-Text"><button class="button" onclick=" add()">Add</button>
+    <br>
+    <div class="chlidrenDiv"></div>
+    </div>
+</body>
+<script>   
+function add(){
+    const userInput=document.querySelector('.userInput').value;
+    const parent=document.querySelector('.chlidrenDiv');
+    //add chlid
+    if(!(userInput===''|| userInput===' ')){
+         const chlid=document.createElement('li'); 
+         const deletButton=document.createElement('button');
+         const editButton=document.createElement('button');
+         const addButton=document.createElement('button');
+          chlid.textContent=userInput+' ';
+          chlid.classList='chlid';
+          deletButton.textContent='Delete';
+          deletButton.classList='delete';
+          editButton.textContent='Edit';
+          editButton.classList='edit';
+          addButton.classList='add';
+          addButton.textContent='Add'
+          chlid.append(deletButton,editButton,addButton);
+            parent.appendChild(chlid);
+            //delete chlid
+            deletButton.addEventListener('click',()=>{
+          parent.removeChild(chlid)
+            });
+            //edit chlid
+            editButton.addEventListener('click',()=>{
+                 const editInput=document.querySelector('.userInput').value;
+                 if(!(editInput===''|| editInput===' '||editInput==='  ')){
+                    chlid.textContent=editInput+' ';
+                    chlid.append(deletButton,editButton,addButton);
+                 };
+            });
+            //add sub Chlid
+            addButton.addEventListener('click',()=>{
+                const addInput=document.querySelector('.userInput').value;
+                if(!(addInput===''||addInput===' '||addInput==='  ')){
+                 const subChlid=document.createElement('li');
+                 const deletebtw=document.createElement('button');
+                 const editBtw=document.createElement('button');
+                 deletebtw.textContent='D'
+                 deletebtw.classList='deleteSub';
+                 editBtw.classList='editSub';
+                 editBtw.textContent='E';
+                  subChlid.classList='sub';
+                  subChlid.textContent=addInput+' ';
+                  subChlid.append(deletebtw,editBtw);
+                  chlid.appendChild(subChlid);
+                    //delet sub chlid
+                    deletebtw.addEventListener('click',()=>{
+                        chlid.removeChild(subChlid);
+                    });
+                    //edit sub chlid
+                    editBtw.addEventListener('click',()=>{
+                        const editSub=document.querySelector('.userInput').value;
+                      if(!(editSub===''||editSub===' '||editSub==='  ')){
+                        subChlid.textContent=editSub+' ';
+                        subChlid.append(deletebtw,editBtw);
+                      };
+                    });
+                };
+            });
+    };
+};
+
+</script>
+</html>
